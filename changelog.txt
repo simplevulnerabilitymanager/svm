@@ -1,4 +1,24 @@
-Version: 2.1.4 - 
+Version: 3.0.0 - 17/7/2026
+Add - Main - Telemetria de uso anonima al iniciar la aplicacion (nuevo backend).
+Add - UI - Controles y botones actualizados al estilo visual moderno de Windows (migracion VBCCR16 a VBCCR18).
+BugFix - Seguridad - Corregidas multiples inyecciones SQL (SQLi) en Buscar/Reemplazar, Comparar y Exportar proyectos: validacion de nombres de tabla y columna y escapado de valores.
+BugFix - Seguridad - Sanitizados los parametros al ejecutar herramientas externas para evitar command injection.
+BugFix - Main - Corregido un crash al iniciar provocado por la comprobacion de nueva version (objeto HTTP liberado antes de tiempo).
+BugFix - Main - Numerosos cuelgues solucionados con guardas de valores nulos (NULL) al abrir proyectos, listar vulnerabilidades y generar estadisticas.
+BugFix - Main - Mejor soporte Unicode en rutas de archivos, rutas temporales y mensajes de error (APIs Win32 ANSI a Wide).
+BugFix - Main - Corregidas fugas de memoria (recordsets no liberados) al duplicar proyectos, navegar vulnerabilidades y copiar nombres al portapapeles.
+BugFix - Base de Datos - Corregido overflow de enteros con IDs mayores a 32767 que podia corromper o mezclar datos en proyectos grandes (IDs de Integer a Long).
+BugFix - Base de Datos - Corregida una race condition en importaciones concurrentes que podia mezclar evidencias entre proyectos (last_insert_rowid).
+BugFix - Import - Nessus y Qualys se importan en una unica transaccion para evitar corrupcion parcial si la importacion falla a mitad.
+Update - Import - Nuevo parser XML por streaming (MSXML2 SAX) en reemplazo del parser en memoria, permite importar archivos Nessus/Qualys muy grandes sin agotar la memoria.
+BugFix - Reportes - Mejor deteccion cuando Word o Excel no estan instalados para evitar cuelgues al generar reportes y graficos.
+BugFix - Reportes - El selector de nombre de reporte ahora es una lista desplegable (no editable).
+BugFix - Configuracion - Normalizacion del CVSS Score (coma o punto) segun la configuracion regional antes de guardarlo.
+BugFix - Configuracion - Corregido el intercambio de colores de riesgo (Critico, Medio y Bajo).
+BugFix - Traducciones - Sincronizadas las claves de traduccion entre Espanol, Ingles y Ruso.
+Remove - Limpieza general de codigo muerto y de ~47 archivos huerfanos del proyecto.
+
+Version: 2.1.4 -
 Bugfix - Habilitar el boton de subir vulnerabilidades.
 
 Version: 2.1.3 - 
@@ -26,13 +46,13 @@ Update - Android - Se actualizo el link de descarga de Jd-gui a la version 1.5.2
 BugFix - Main - Mejor manejo de la perdida de conexion con el servidor de SVM (SVM Pro) en Wine (Linux/MacOS)
 BugFix - Main - Se soluciono un problema de conexion con el Server de SVM (SVM Pro) en Wine (Linux/MacOS)
 BugFix - Main - Cuando se abria un Word y generaba el archivo temporal en ciertos casos se colgaba el programa.
-BugFix - Buscador - Ahora exporta en Excel las Vulnerabilidades Críticas.
+BugFix - Buscador - Ahora exporta en Excel las Vulnerabilidades Crï¿½ticas.
 BugFix - Settings - Solucionado un problema en ciertos casos cuando se traia los datos de Qualys
 BugFix - Muchos Bugs Solucionados al pasar todos los controles para soportar UNICODE.
 
 Version: 2.0.3 - 03/02/2019
 Add - Nmap - Se puede lanzar un escaneo con Nmap a las Web/Dominios del Proyecto.
-Bugfix - Install Tools - Se mejoró la deteccion del entorno, por ejemplo en Debian 9 para instalar las tools.
+Bugfix - Install Tools - Se mejorï¿½ la deteccion del entorno, por ejemplo en Debian 9 para instalar las tools.
 Bugfix - Recon-ng - Se agregaron variables para agregar las API utilizadas en los servicios utilizados para el reconocimientos de dominios (SHODAN, IpInfoDB, etc).
 BugFix - Recon-ng - Se puede colocar dominios sin especificar el protocolo para lanzar la tools.
 Bugfix - Configuracion - Reportes->Graficos Estadisticos, no cargaba la opcion que se habia guardado.
@@ -42,10 +62,10 @@ BugFix - BugIdeas - Faltaba la barra del scroll vertical en el campo de comentar
 BugFix - Backup - Cuando se realizaba un backup de la DB local, arrojaba un error en Wine.
 BugFix - Main - Al ejecutar dos instancias de svm.exe, al salir de la segunda, arrojaba error con Wine.
 BugFix - Reportes - Crear reportes de los nombres de las vulnerabilidades fallaba solo en Wine.
-BugFix - Reportes - Plantilla de Word nueva con nombre de Titulo nuevo, llamado Titulo_SVM. Mejor compatibilidad para Word en Ingles/Español
+BugFix - Reportes - Plantilla de Word nueva con nombre de Titulo nuevo, llamado Titulo_SVM. Mejor compatibilidad para Word en Ingles/Espaï¿½ol
 
 Version: 2.0.2 - 12/01/2019
-Add - DEMO - Se puede probar una demo de la licencia SVM Pro configurando en "Opciones/Configuracion de Conexión" -> Server: svm.myddns.me / Puerto: 8444 / Token: svm_demo
+Add - DEMO - Se puede probar una demo de la licencia SVM Pro configurando en "Opciones/Configuracion de Conexiï¿½n" -> Server: svm.myddns.me / Puerto: 8444 / Token: svm_demo
 Add - Main - Se agrego cifrado y compresion de datos entre la conexion del server con los clientes. (Solo para SVM Pro)
 Add - Install - Se actualizo el icono del instalador al del SVM.
 Add - Configuracion - Se reemplazo en Configuracion/Reportes la ventana de seleccionar el color de riesgo por una ventana estandar en Windows
@@ -63,7 +83,7 @@ BugFix - Configuracion - Se soluciono problema al no guardar la configuracion de
 BugFix - Install - Se elimino la dependencia de la libreria msstdfmt.dll
 
 Version: 2.0.0 - 5/12/2018
-Add - Se paso todo la aplicacion a dos idiomas, Español e Ingles.
+Add - Se paso todo la aplicacion a dos idiomas, Espaï¿½ol e Ingles.
 Add - Configuracion - Tablas de vulnerabilidades por color por riesgo. Colores de riesgo personalizados
 Add - Configuracion - Se abre y lee el template y se extrae todos los formatos de Estilo de Titulo y Estilos de Tablas. Cada Tabla de Riesgo puede tener un Estilo de Formato diferente.
 Add - Configuracion - Doble click en el template ahora abre el Word con el template para editarlo y no un documento nuevo basado en ese template.
@@ -74,7 +94,7 @@ Add - Navegador Web - Se agrego un acceso directo para ingresar a Acunetix 11
 Add - Seleccionar Color - Se agrego un boton de copiar codigo RGB para pegarlo en los graficos estadisticos.
 Add - Main - Chequea si existe una nueva version de SVM y te lleva a la pagina para descargarlo.
 Add - BugIdeas - Se agrego una ventana de BugIdea para reportar Errores e Ideas para SVM
-BugFix - Recon-ng - Pequeño update con respecto donde se encuentra el ejecutable.
+BugFix - Recon-ng - Pequeï¿½o update con respecto donde se encuentra el ejecutable.
 BugFix - Reportes - La evidencia de las vulnerabilidades se colocan abajo, en vez de arriba como antes.
 BugFix - Muchos bugs solucionados
 
@@ -103,7 +123,7 @@ BugFix - Buscador - Arreglado error cuando se colocaba un rango ip en el campo I
 BugFix - Nmap - Arreglado error para que se pueda colocar un dominio en el campo IP para escanear con Nmap.
 
 Version: 1.1.791 - 1/11/2017 
-Add - Reportes - Se agrego como nombre del archivo el tipo de informe, "Informe Técnico" o "Informe Ejecutivo" o "Informe Generico"
+Add - Reportes - Se agrego como nombre del archivo el tipo de informe, "Informe Tï¿½cnico" o "Informe Ejecutivo" o "Informe Generico"
 Add - Base de Conocimiento - Actualizada la base de conocimiento con muchas nuevas vulnerabilidades traducidas.
 BugFix - Configuracion - Muestra la descripcion del error cuando trae la configuracion de los reportes en OpenVAS, por ejemplo, cuando falla en la autenticacion
 BugFix - Scan - Arreglado un intercambio de parametros de IP, Username y Password en OpenVAS Scan (Remote SSH)
@@ -126,7 +146,7 @@ Add - Mensaje informativo sobre no poder escanear IP Privadas con Qualys (Extern
 Add - Nuevos iconos mas grandes en el executable
 Add - Reportes - Agregado un Shortcuts para guardar la configuracion - CTRL + S
 Add - Install Tool - Instalacion de Nmap remoto
-BugFix - Reportes - Pequeño bugfix estetico
+BugFix - Reportes - Pequeï¿½o bugfix estetico
 BugFix - Reportes - Ocultaba y mostraba mal los textbox cuando se cambiaba de tipos de Reportes.
 
 Version: 1.1.787 - 4/7/2017 (First Version Changelog)
